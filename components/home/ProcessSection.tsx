@@ -61,7 +61,7 @@ export function ProcessSection() {
 
         {/* Steps */}
         <div
-          className="stagger"
+          className="stagger process-steps"
           style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
@@ -72,7 +72,7 @@ export function ProcessSection() {
         >
           {/* Connector line (desktop) */}
           <div
-            className="hidden lg:block"
+            className="hidden lg:block process-connector"
             style={{
               position: 'absolute',
               top: '48px',

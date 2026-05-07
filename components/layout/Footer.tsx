@@ -11,25 +11,40 @@ export function Footer() {
       title: 'Company',
       items: [
         { label: 'Home', href: '/' },
-        { label: 'Projects', href: '/projects' },
         { label: 'About', href: '/about' },
-        { label: 'Contact', href: '/contact' },
+        { label: 'The Work', href: '/projects' },
+        { label: 'Case Studies', href: '/case-studies' },
+        { label: 'Blog', href: '/blog' },
       ],
     },
     {
-      title: 'Solutions',
+      title: 'Services',
       items: [
-        { label: 'DentalMind', href: '/industries/dental' },
-        { label: 'GourmetFlow', href: '/industries/restaurant' },
-        { label: 'EstateNexus', href: '/industries/real-estate' },
-        { label: 'ScaleEngine', href: '/industries/agency' },
+        { label: 'All Services', href: '/services' },
+        { label: 'Dental Practices', href: '/industries/dental' },
+        { label: 'Real Estate', href: '/industries/real-estate' },
+        { label: 'Restaurants', href: '/industries/restaurant' },
+        { label: 'Agencies', href: '/industries/agency' },
+      ],
+    },
+    {
+      title: 'Resources',
+      items: [
+        { label: 'Free Resources', href: '/resources' },
+        { label: 'Client Results', href: '/testimonials' },
+        { label: 'Pricing', href: '/pricing' },
+        { label: 'Book Free Audit', href: '/contact' },
       ],
     },
     {
       title: 'Legal',
       items: [
-        { label: 'Privacy Policy', href: '/privacy' },
-        { label: 'Terms of Service', href: '/terms' },
+        { label: 'Privacy Policy', href: '/privacy-policy' },
+        { label: 'Terms & Conditions', href: '/terms' },
+        { label: 'Refund Policy', href: '/refund-policy' },
+        { label: 'Cookie Policy', href: '/cookie-policy' },
+        { label: 'Disclaimer', href: '/disclaimer' },
+        { label: 'Accessibility', href: '/accessibility' },
       ],
     },
   ]
@@ -50,7 +65,7 @@ export function Footer() {
       }}
     >
       <div className="container">
-        <div style={{ display: 'grid', gridTemplateColumns: '1.5fr repeat(3, 1fr)', gap: '48px', marginBottom: '64px' }} className="footer-grid">
+        <div style={{ display: 'grid', gridTemplateColumns: '1.5fr repeat(4, 1fr)', gap: '40px', marginBottom: '64px' }} className="footer-grid">
           {/* Brand Col */}
           <div>
             <Link

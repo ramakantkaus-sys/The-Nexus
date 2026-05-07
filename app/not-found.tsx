@@ -1,129 +1,64 @@
 import Link from 'next/link'
-import { ArrowLeft, Home, Zap } from 'lucide-react'
+import { ArrowLeft } from 'lucide-react'
 
 export default function NotFound() {
   return (
     <div
       style={{
-        height: '100vh',
+        minHeight: '100vh',
         background: 'var(--bg-base)',
         display: 'flex',
-        flexDirection: 'column',
         alignItems: 'center',
         justifyContent: 'center',
+        flexDirection: 'column',
         textAlign: 'center',
-        padding: '20px',
+        padding: '24px',
+        paddingTop: '64px',
+        position: 'relative',
+        overflow: 'hidden',
       }}
     >
-      <div
-        style={{
-          width: '80px',
-          height: '80px',
-          background: 'rgba(110,231,247,0.1)',
-          borderRadius: '50%',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          marginBottom: '32px',
-          border: '1px solid rgba(110,231,247,0.2)',
-        }}
-      >
-        <Zap size={40} color="var(--cyan-200)" />
-      </div>
+      {/* Background orbs */}
+      <div style={{ position: 'absolute', top: '20%', left: '20%', width: '400px', height: '400px', borderRadius: '50%', background: 'radial-gradient(circle, rgba(139,63,247,0.06) 0%, transparent 70%)', filter: 'blur(60px)', pointerEvents: 'none' }} />
+      <div style={{ position: 'absolute', bottom: '20%', right: '20%', width: '350px', height: '350px', borderRadius: '50%', background: 'radial-gradient(circle, rgba(110,231,247,0.05) 0%, transparent 70%)', filter: 'blur(60px)', pointerEvents: 'none' }} />
 
-      <h1
-        style={{
-          fontFamily: 'Clash Display, sans-serif',
-          fontSize: 'clamp(80px, 15vw, 120px)',
-          fontWeight: 700,
-          color: 'var(--text-primary)',
-          margin: 0,
-          lineHeight: 1,
-          letterSpacing: '-0.05em',
-          opacity: 0.8,
-        }}
-      >
-        404
-      </h1>
+      <div style={{ position: 'relative', zIndex: 1 }}>
+        <p style={{ fontFamily: 'Geist Mono, monospace', fontSize: '120px', fontWeight: 700, color: 'rgba(255,255,255,0.04)', lineHeight: 1, margin: '0 0 -32px', letterSpacing: '-0.04em' }}>404</p>
 
-      <h2
-        style={{
-          fontFamily: 'Satoshi, sans-serif',
-          fontSize: '24px',
-          fontWeight: 700,
-          color: 'var(--text-primary)',
-          marginBottom: '16px',
-        }}
-      >
-        Signal Lost in Space
-      </h2>
+        <div className="section-label" style={{ justifyContent: 'center', marginBottom: '16px' }}>PAGE NOT FOUND</div>
 
-      <p
-        style={{
-          fontFamily: 'Satoshi, sans-serif',
-          fontSize: '16px',
-          color: 'var(--text-secondary)',
-          maxWidth: '400px',
-          lineHeight: 1.6,
-          marginBottom: '40px',
-        }}
-      >
-        The page you are looking for has been moved or doesn't exist. Our agents are currently re-mapping the infrastructure.
-      </p>
+        <h1 style={{ fontFamily: 'Clash Display, sans-serif', fontSize: 'clamp(32px, 5vw, 52px)', fontWeight: 700, color: 'var(--text-primary)', letterSpacing: '-0.02em', lineHeight: 1.05, marginBottom: '16px', maxWidth: '500px' }}>
+          This Page Doesn't Exist
+        </h1>
+        <p style={{ fontFamily: 'Satoshi, sans-serif', fontSize: '17px', color: 'var(--text-secondary)', lineHeight: 1.65, maxWidth: '380px', margin: '0 auto 36px' }}>
+          Either the link is broken, or this page never existed. Either way — the good stuff is below.
+        </p>
 
-      <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap', justifyContent: 'center' }}>
-        <Link
-          href="/"
-          style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: '10px',
-            background: 'var(--gradient-cyan)',
-            color: 'var(--text-inverse)',
-            fontFamily: 'Satoshi, sans-serif',
-            fontWeight: 700,
-            padding: '14px 28px',
-            borderRadius: 'var(--radius-full)',
-            textDecoration: 'none',
-            fontSize: '15px',
-            boxShadow: 'var(--shadow-cyan)',
-          }}
-        >
-          <Home size={18} /> Back to Base
-        </Link>
-        <Link
-          href="/contact"
-          style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: '10px',
-            background: 'transparent',
-            color: 'var(--text-primary)',
-            fontFamily: 'Satoshi, sans-serif',
-            fontWeight: 500,
-            padding: '13px 27px',
-            borderRadius: 'var(--radius-full)',
-            textDecoration: 'none',
-            fontSize: '15px',
-            border: '1px solid var(--border-strong)',
-          }}
-        >
-          Report an Issue
-        </Link>
-      </div>
-
-      <div
-        style={{
-          position: 'fixed',
-          bottom: '40px',
-          fontFamily: 'Geist Mono, monospace',
-          fontSize: '12px',
-          color: 'var(--text-tertiary)',
-          textTransform: 'uppercase',
-          letterSpacing: '0.1em',
-        }}
-      >
-        Error Code: ERR_PAGE_NOT_FOUND_404
+        <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}>
+          <Link
+            href="/"
+            style={{
+              display: 'inline-flex', alignItems: 'center', gap: '8px',
+              background: 'var(--gradient-cyan)', color: 'var(--text-inverse)',
+              fontFamily: 'Satoshi, sans-serif', fontWeight: 700, fontSize: '15px',
+              padding: '12px 28px', borderRadius: 'var(--radius-full)', textDecoration: 'none',
+            }}
+          >
+            Go Home
+          </Link>
+          <Link
+            href="/contact"
+            style={{
+              display: 'inline-flex', alignItems: 'center', gap: '8px',
+              background: 'transparent', color: 'var(--text-primary)',
+              fontFamily: 'Satoshi, sans-serif', fontWeight: 500, fontSize: '15px',
+              padding: '11px 27px', borderRadius: 'var(--radius-full)', textDecoration: 'none',
+              border: '1px solid var(--border-strong)',
+            }}
+          >
+            Book Audit
+          </Link>
+        </div>
       </div>
     </div>
   )

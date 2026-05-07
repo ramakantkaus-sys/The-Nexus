@@ -6,7 +6,10 @@ import { Play, ArrowRight } from 'lucide-react'
 
 const NeuralMesh = dynamic(
   () => import('@/components/three/NeuralMesh').then(m => m.NeuralMesh),
-  { ssr: false }
+  { 
+    ssr: false,
+    loading: () => <div style={{ width: '100%', height: '100%', background: 'radial-gradient(circle at center, rgba(139,63,247,0.05) 0%, transparent 70%)' }} />
+  }
 )
 
 const fadeUp = {
@@ -51,7 +54,7 @@ export function Hero() {
       </div>
 
       {/* Content */}
-      <div className="container" style={{ position: 'relative', zIndex: 2, width: '100%' }}>
+      <div className="container hero-grid" style={{ position: 'relative', zIndex: 2, width: '100%' }}>
         <div style={{ maxWidth: '640px' }}>
 
           {/* Eyebrow */}
@@ -120,6 +123,7 @@ export function Hero() {
             initial="hidden"
             animate="visible"
             custom={0.8}
+            className="hero-cta-row"
             style={{ display: 'flex', flexWrap: 'wrap', gap: '16px', alignItems: 'center', marginBottom: '40px' }}
           >
             <Link

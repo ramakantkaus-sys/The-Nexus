@@ -1,5 +1,7 @@
 "use client"
 import { useState } from 'react'
+import { useRouter } from 'next/navigation'
+import { analytics } from '@/lib/analytics'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { contactSchema, type ContactFormData } from '@/lib/validations/contact'
@@ -31,6 +33,7 @@ const labelStyle: React.CSSProperties = {
 }
 
 export function ContactForm() {
+  const router = useRouter()
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle')
   const [toast, setToast] = useState<{ message: string; type: 'success' | 'error'; visible: boolean }>({
     message: '',
@@ -44,6 +47,7 @@ export function ContactForm() {
 
   const onSubmit = async (data: ContactFormData) => {
     setStatus('loading')
+    analytics.formStart('contact')
     try {
       const res = await fetch('/api/contact', {
         method: 'POST',
@@ -52,10 +56,12 @@ export function ContactForm() {
       })
       if (!res.ok) throw new Error('Failed to send')
       setStatus('success')
-      setToast({ message: 'Message sent successfully! We will contact you soon.', type: 'success', visible: true })
+      analytics.formSubmit('contact')
       reset()
+      router.push('/thank-you/contact')
     } catch (err) {
       setStatus('error')
+      analytics.formError('contact', err instanceof Error ? err.message : 'Unknown error')
       setToast({ message: 'Something went wrong. Please email me directly at rkaus@theparadox.online', type: 'error', visible: true })
     }
   }

@@ -44,7 +44,7 @@ export function SocialProofBar() {
         pointerEvents: 'none',
       }} />
 
-      <div className="animate-marquee" style={{ display: 'flex', gap: 0, whiteSpace: 'nowrap' }}>
+      <div className="animate-marquee marquee-track" style={{ display: 'flex', gap: 0, whiteSpace: 'nowrap' }}>
         {ALL.map((item, i) => (
           <span
             key={i}

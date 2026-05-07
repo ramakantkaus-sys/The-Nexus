@@ -36,7 +36,7 @@ export function MetricsSection() {
         </div>
 
         <div
-          className="stagger"
+          className="stagger stats-row"
           style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))',

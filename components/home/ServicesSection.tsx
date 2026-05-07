@@ -72,7 +72,7 @@ export function ServicesSection() {
 
         {/* Grid */}
         <div
-          className="stagger"
+          className="stagger service-grid"
           style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',

@@ -73,7 +73,7 @@ export function ProjectsPreview() {
 
         {/* Project cards */}
         <div
-          className="stagger"
+          className="stagger projects-grid"
           style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',

@@ -79,12 +79,12 @@ export function AboutPageClient() {
           }}
           className="about-grid"
         >
-          {/* Left: Photo placeholder */}
-          <div style={{ position: 'sticky', top: '96px' }}>
+          {/* Left: Photo */}
+          <div style={{ position: 'sticky', top: '96px' }} className="about-photo-wrapper">
             <div
               style={{
                 background: 'var(--bg-elevated)',
-                border: '1px dashed rgba(110,231,247,0.25)',
+                border: '1px solid var(--border-default)',
                 borderRadius: 'var(--radius-xl)',
                 aspectRatio: '4/5',
                 display: 'flex',
@@ -92,40 +92,15 @@ export function AboutPageClient() {
                 justifyContent: 'center',
                 position: 'relative',
                 overflow: 'hidden',
+                boxShadow: 'var(--shadow-lg)',
               }}
             >
-              {/* Gradient placeholder for photo */}
-              <div
-                style={{
-                  position: 'absolute',
-                  inset: 0,
-                  background: 'linear-gradient(135deg, rgba(139,63,247,0.12) 0%, rgba(110,231,247,0.08) 100%)',
-                }}
+              <img 
+                src="/founder.png" 
+                alt="Ramakant Kaushik - Founder of The Paradox" 
+                style={{ width: '100%', height: '100%', objectFit: 'cover' }}
               />
-              <div style={{ position: 'relative', zIndex: 1, textAlign: 'center' }}>
-                <div
-                  style={{
-                    width: '80px',
-                    height: '80px',
-                    borderRadius: '50%',
-                    background: 'var(--gradient-cyan)',
-                    margin: '0 auto 16px',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    fontFamily: 'Clash Display, sans-serif',
-                    fontSize: '32px',
-                    fontWeight: 700,
-                    color: 'var(--text-inverse)',
-                  }}
-                >
-                  RK
-                </div>
-                <p style={{ fontFamily: 'Satoshi, sans-serif', fontSize: '14px', color: 'var(--text-tertiary)' }}>
-                  Add your photo here
-                </p>
-              </div>
-
+              
               {/* Badge overlay */}
               <div
                 style={{
@@ -141,6 +116,7 @@ export function AboutPageClient() {
                   display: 'flex',
                   alignItems: 'center',
                   gap: '12px',
+                  zIndex: 10,
                 }}
               >
                 <div
@@ -166,7 +142,7 @@ export function AboutPageClient() {
                     Ramakant Kaushik
                   </p>
                   <p style={{ fontFamily: 'Satoshi, sans-serif', fontSize: '12px', color: 'var(--text-secondary)', margin: 0, display: 'flex', alignItems: 'center', gap: '4px' }}>
-                    <MapPin size={10} /> AI Systems Architect · Gurugram, India 🇮🇳
+                    <MapPin size={10} /> AI Systems Architect · India 🇮🇳
                   </p>
                 </div>
               </div>

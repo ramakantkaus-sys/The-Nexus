@@ -1,0 +1,58 @@
+
+> theparadox@0.1.0 build
+> next build
+
+  ▲ Next.js 15.0.0
+  - Environments: .env.local
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully
+   Linting and checking validity of types ...
+   Collecting page data ...
+ ⚠ Using edge runtime on a page currently disables static generation for that page
+   Generating static pages (0/30) ...
+
+Error occurred prerendering page "/disclaimer". Read more: https://nextjs.org/docs/messages/prerender-error
+
+Error: Event handlers cannot be passed to Client Component props.
+  {href: "/", style: ..., onMouseEnter: function onMouseEnter, onMouseLeave: ..., children: ...}
+                                        ^^^^^^^^^^^^^^^^^^^^^
+If you need interactivity, consider converting part of this to a Client Component.
+    at eO (D:\Desktop\The Paradox\theparadox\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:84:23597)
+    at Object.toJSON (D:\Desktop\The Paradox\theparadox\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:84:14915)
+    at stringify (<anonymous>)
+    at eU (D:\Desktop\The Paradox\theparadox\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:84:26272)
+    at eq (D:\Desktop\The Paradox\theparadox\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:84:26502)
+    at eB (D:\Desktop\The Paradox\theparadox\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:84:27056)
+    at AsyncLocalStorage.run (node:internal/async_local_storage/async_context_frame:63:14)
+    at D:\Desktop\The Paradox\theparadox\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:84:39720
+    at node:internal/process/task_queues:149:7
+    at AsyncResource.runInAsyncScope (node:async_hooks:213:14)
+
+Error occurred prerendering page "/privacy-policy". Read more: https://nextjs.org/docs/messages/prerender-error
+
+Error: Functions cannot be passed directly to Client Components unless you explicitly expose it by marking it with "use server". Or maybe you meant to call this function rather than return it.
+  {$$typeof: ..., render: function, displayName: ...}
+                          ^^^^^^^^
+    at eO (D:\Desktop\The Paradox\theparadox\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:84:23766)
+    at Object.toJSON (D:\Desktop\The Paradox\theparadox\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:84:14915)
+    at stringify (<anonymous>)
+    at eU (D:\Desktop\The Paradox\theparadox\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:84:26272)
+    at eq (D:\Desktop\The Paradox\theparadox\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:84:26502)
+    at eB (D:\Desktop\The Paradox\theparadox\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:84:27056)
+    at AsyncLocalStorage.run (node:internal/async_local_storage/async_context_frame:63:14)
+    at D:\Desktop\The Paradox\theparadox\node_modules\next\dist\compiled\next-server\app-page.runtime.prod.js:84:39720
+    at node:internal/process/task_queues:149:7
+    at AsyncResource.runInAsyncScope (node:async_hooks:213:14)
+Failed to build /disclaimer/page: /disclaimer after 1 attempts.
+Failed to build /privacy-policy/page: /privacy-policy after 1 attempts.
+
+> Build error occurred
+Error: Export encountered an error on /disclaimer/page: /disclaimer, exiting the build.
+    at exportPageWithRetry (D:\Desktop\The Paradox\theparadox\node_modules\next\dist\export\worker.js:289:31)
+    at async Promise.all (index 2)
+    at async D:\Desktop\The Paradox\theparadox\node_modules\next\dist\export\worker.js:319:35
+    at async Object.exportPages (D:\Desktop\The Paradox\theparadox\node_modules\next\dist\export\worker.js:314:5) {
+  type: 'ExportPageError',
+  code: 'NEXT_EXPORT_PAGE_ERROR'
+}
